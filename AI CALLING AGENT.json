@@ -1,0 +1,777 @@
+{
+  "name": "AI CALLING AGENT",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "voice-crm",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -800,
+        32
+      ],
+      "id": "3d153b1e-90c0-41b1-b068-b4856e559518",
+      "name": "Webhook",
+      "webhookId": "a503a5c6-4594-4058-b5ac-ede625a9fe63"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1769dea9-6d44-4f0e-b21e-2afe3c371765",
+              "name": "customer_name",
+              "value": "={{ $json.name }}",
+              "type": "string"
+            },
+            {
+              "id": "1277cd9c-2898-489b-b92c-9b9bcb8f5b47",
+              "name": "customer_phone",
+              "value": "={{ $json.phone }}",
+              "type": "string"
+            },
+            {
+              "id": "8c3ab6cf-ff5d-4033-95c2-b3f6f76e5a2b",
+              "name": "customer_address",
+              "value": "={{ $json.address }}",
+              "type": "string"
+            },
+            {
+              "id": "5ff6927d-362d-4a8a-a066-49953884f7b6",
+              "name": "service_issue",
+              "value": "={{ $json.issue }}",
+              "type": "string"
+            },
+            {
+              "id": "36fafa98-b7ec-48ff-ae9b-d0030833f676",
+              "name": "call_summary",
+              "value": "={{ $json.summary }}",
+              "type": "string"
+            },
+            {
+              "id": "e629f979-3a28-4dfa-ad88-6759ce0cf20d",
+              "name": "appointment_date",
+              "value": "={{ $json.appointment_date }}",
+              "type": "string"
+            },
+            {
+              "id": "96d91e72-822d-48f4-83e7-cbe0766d9aef",
+              "name": "status",
+              "value": "={{ $json.status }}",
+              "type": "string"
+            },
+            {
+              "id": "5b973496-8d97-4e60-86cd-ab924f52e2a3",
+              "name": "appointment_time",
+              "value": "={{ $json.appointment_time }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -384,
+        32
+      ],
+      "id": "167eda42-b269-4c91-8a71-7eac6b29868d",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "c7946b61-196a-4b7c-8c94-b86211ae109e",
+              "leftValue": "={{ $json.customer_name }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "69a3bf03-5559-45ca-8f9b-b85edaa5d157",
+              "leftValue": "={{ $json.customer_phone }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "cae01f75-aee0-4e15-a9cd-467a59031f15",
+              "leftValue": "={{ $json.appointment_date }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "5888a329-2717-41a9-b3ff-3bc9d69a73b8",
+              "leftValue": "",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -176,
+        32
+      ],
+      "id": "53119771-4097-407d-b20b-a0f8ae3e6a63",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1Vw-oMzR0OYZX7ubjZECFQhv4jEOU2BjwKZUKMMCFIm8",
+          "mode": "list",
+          "cachedResultName": "CALLING AGENT",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Vw-oMzR0OYZX7ubjZECFQhv4jEOU2BjwKZUKMMCFIm8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Vw-oMzR0OYZX7ubjZECFQhv4jEOU2BjwKZUKMMCFIm8/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Issue": "={{ $('Edit Fields').item.json.service_issue }}",
+            "Summary": "={{ $('Edit Fields').item.json.call_summary }}",
+            "Appointment Date": "={{ $('Edit Fields').item.json.appointment_date }}",
+            "Appointment Time": "={{ $('Edit Fields').item.json.appointment_time }}",
+            "Status": "={{ $('Edit Fields').item.json.status }}",
+            "Phone": "={{ $('Edit Fields').item.json.customer_phone }}"
+          },
+          "matchingColumns": [
+            "Phone"
+          ],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Address",
+              "displayName": "Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Issue",
+              "displayName": "Issue",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Summary",
+              "displayName": "Summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Appointment Date",
+              "displayName": "Appointment Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Appointment Time",
+              "displayName": "Appointment Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Created Time",
+              "displayName": "Created Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        352,
+        -176
+      ],
+      "id": "2bf4e6f0-8431-4448-96f9-b6b4401f7efc",
+      "name": "Update row",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Gupikc4X0URIFMcZ",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1Vw-oMzR0OYZX7ubjZECFQhv4jEOU2BjwKZUKMMCFIm8",
+          "mode": "list",
+          "cachedResultName": "CALLING AGENT",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Vw-oMzR0OYZX7ubjZECFQhv4jEOU2BjwKZUKMMCFIm8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Vw-oMzR0OYZX7ubjZECFQhv4jEOU2BjwKZUKMMCFIm8/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Phone",
+              "lookupValue": "={{ $('Edit Fields').item.json.customer_phone }}"
+            }
+          ]
+        },
+        "options": {
+          "returnFirstMatch": false
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        0,
+        -176
+      ],
+      "id": "adbc4d8c-1ae7-4568-84d4-c54f034c4d86",
+      "name": "Get rows",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Gupikc4X0URIFMcZ",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "70174538@student.uol.edu.pk",
+        "subject": "Missing Data - Call Received",
+        "emailType": "text",
+        "message": "=Call aayi thi lekin required data missing tha.  Name: {{ $json.customer_name }} \nPhone: {{ $json.customer_phone }} \nDate: {{ $json.appointment_date }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        160
+      ],
+      "id": "fdf8e4b2-e143-45bc-8000-da18d875d35a",
+      "name": "FOR Missing Data",
+      "webhookId": "1506f99a-fcea-420c-a49c-ae68992642f4",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "G0itwaKH3Jd7Bw2c",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1Vw-oMzR0OYZX7ubjZECFQhv4jEOU2BjwKZUKMMCFIm8",
+          "mode": "list",
+          "cachedResultName": "CALLING AGENT",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Vw-oMzR0OYZX7ubjZECFQhv4jEOU2BjwKZUKMMCFIm8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Vw-oMzR0OYZX7ubjZECFQhv4jEOU2BjwKZUKMMCFIm8/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $('Edit Fields').item.json.customer_name }}",
+            "Phone": "={{ $('Edit Fields').item.json.customer_phone }}",
+            "Address": "={{ $('Edit Fields').item.json.customer_address }}",
+            "Issue": "={{ $('Edit Fields').item.json.service_issue }}",
+            "Summary": "={{ $('Edit Fields').item.json.call_summary }}",
+            "Appointment Date": "={{ $('Edit Fields').item.json.appointment_date }}",
+            "Appointment Time": "={{ $('Edit Fields').item.json.appointment_time }}",
+            "Status": "={{ $('Edit Fields').item.json.status }}",
+            "Created Time": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Address",
+              "displayName": "Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Issue",
+              "displayName": "Issue",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Summary",
+              "displayName": "Summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Appointment Date",
+              "displayName": "Appointment Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Appointment Time",
+              "displayName": "Appointment Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Created Time",
+              "displayName": "Created Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        352,
+        144
+      ],
+      "id": "e2a3f29a-455a-4801-88de-afc77eb65690",
+      "name": "Append row",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Gupikc4X0URIFMcZ",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "ee25382c-5960-41e7-943b-013649705dac",
+              "leftValue": "={{ $json['row_number'] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "number",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        192,
+        0
+      ],
+      "id": "4b550e3f-5b71-4f45-ae9c-75f4a529c70d",
+      "name": "If for sheets",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        560,
+        -16
+      ],
+      "id": "8109a4dd-2b11-48e6-a0f5-6694601346b1",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "jsCode": "const editData = $('Edit Fields').first().json;\n\nconst date = editData.appointment_date;\nconst time = editData.appointment_time;\n\nif (!date) throw new Error('No date!');\nif (!time) throw new Error('No time! Keys: ' + JSON.stringify(Object.keys(editData)));\n\nconst parts = time.toString().split(':');\nconst hourStr = parts[0];\nconst rest = parts[1];\nconst minutes = rest.slice(0, 2);\nconst period = rest.slice(2).trim().toUpperCase();\n\nlet hour24 = parseInt(hourStr);\nif (period === 'PM' && hour24 !== 12) hour24 += 12;\nif (period === 'AM' && hour24 === 12) hour24 = 0;\n\nconst isoDateTime = `${date}T${String(hour24).padStart(2, '0')}:${minutes}:00`;\n\nreturn [{\n  json: {\n    ...editData,\n    iso_datetime: isoDateTime\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        784,
+        -16
+      ],
+      "id": "c6152f4d-ef3c-49ab-8d59-47ab0df78b90",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "70174538@student.uol.edu.pk",
+          "mode": "list",
+          "cachedResultName": "70174538@student.uol.edu.pk"
+        },
+        "start": "={{ $json.iso_datetime }}",
+        "end": "={{ DateTime.fromISO($json.iso_datetime).plus({ hours: 1 }).toISO() }}",
+        "additionalFields": {
+          "description": "=Issue: {{ $json.service_issue }}\n\nPhone: {{ $json.customer_phone }}\n\nAddress: {{ $json.customer_address }}\n\nSummary: {{ $json.call_summary }}"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [
+        1040,
+        -16
+      ],
+      "id": "72b80a7c-76f4-485d-bc4e-5170ec0547e3",
+      "name": "Create an event",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "RknTBlMQK1wkgply",
+          "name": "Google Calendar OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"success\": true,\n  \"message\": \"Appointment booked successfully\"\n}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1264,
+        -16
+      ],
+      "id": "2ecd32ba-9b4a-4be9-b6d1-bd0040571175",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body;\n\n// Vapi tool call format\nconst args = body?.message?.toolCalls?.[0]?.function?.arguments;\n\n// Direct format (fallback)\nconst data = args || body;\n\nreturn [{\n  json: {\n    name: data.name || '',\n    phone: data.phone || '',\n    address: data.address || '',\n    issue: data.issue || '',\n    summary: data.summary || '',\n    appointment_date: data.appointment_date || '',\n    appointment_time: data.appointment_time || '',\n    status: data.status || 'Scheduled'\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -592,
+        32
+      ],
+      "id": "686827d9-bc18-4b84-8eee-a3706e109c7d",
+      "name": "Code in JavaScript1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Get rows",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "FOR Missing Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get rows": {
+      "main": [
+        [
+          {
+            "node": "If for sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "If for sheets": {
+      "main": [
+        [
+          {
+            "node": "Update row",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Append row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Create an event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create an event": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "6bbcc9a6-34b6-40de-866c-88999a45d0dd",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a9648e9317e09d3e918d4b6a2b68c386e908309eaea1c2ce874b7addb0f43ade"
+  },
+  "id": "kX7bjDMEAXlyRBHK",
+  "tags": [
+    {
+      "updatedAt": "2026-06-01T22:21:35.354Z",
+      "createdAt": "2026-06-01T22:21:35.354Z",
+      "id": "C0Hamug0Lx0DvruJ",
+      "name": "Booking"
+    }
+  ]
+}
